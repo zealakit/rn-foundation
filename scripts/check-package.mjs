@@ -51,7 +51,9 @@ for (const forbiddenScript of [
 
 const versionMatch = /export const VERSION = "([^"]+)";/.exec(versionFile);
 if (!versionMatch || versionMatch[1] !== pkg.version) {
-  errors.push(`VERSION in src/shared/version.ts (${versionMatch?.[1]}) does not match package.json (${pkg.version}).`);
+  errors.push(
+    `VERSION in src/shared/version.ts (${versionMatch?.[1]}) does not match package.json (${pkg.version}).`,
+  );
 }
 
 const expectedEntries = [
@@ -69,12 +71,24 @@ const expectedEntries = [
 
 for (const entry of expectedEntries) {
   const exp = pkg.exports?.[entry];
-  if (!exp?.import?.types || !exp?.import?.default || !exp?.require?.types || !exp?.require?.default) {
-    errors.push(`exports["${entry}"] must declare symmetric import and require { types, default } blocks.`);
+  if (
+    !exp?.import?.types ||
+    !exp?.import?.default ||
+    !exp?.require?.types ||
+    !exp?.require?.default
+  ) {
+    errors.push(
+      `exports["${entry}"] must declare symmetric import and require { types, default } blocks.`,
+    );
     continue;
   }
   if (existsSync(path.join(rootDir, "dist"))) {
-    for (const target of [exp.import.types, exp.import.default, exp.require.types, exp.require.default]) {
+    for (const target of [
+      exp.import.types,
+      exp.import.default,
+      exp.require.types,
+      exp.require.default,
+    ]) {
       if (!existsSync(path.join(rootDir, target))) {
         errors.push(`Missing built target ${target} for exports["${entry}"].`);
       }

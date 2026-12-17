@@ -283,8 +283,7 @@ function stripCommentsAndStrings(code, preserveStrings = false) {
 function extractSpecifiers(content) {
   const clean = stripCommentsAndStrings(content, true);
   const specifiers = new Set();
-  const staticRe =
-    /\b(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\bfrom\s*)?["']([^"']+)["']/g;
+  const staticRe = /\b(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\bfrom\s*)?["']([^"']+)["']/g;
   const callRe = /\b(?:import|require)\s*\(\s*["']([^"']+)["']\s*\)/g;
   for (const match of clean.matchAll(staticRe)) {
     if (match[1]) specifiers.add(match[1]);
@@ -355,14 +354,6 @@ function checkSpecifiers(filePath, relPath, content) {
       errors.push(`${relPath}: ${bucket} cannot import "${spec}" (disallowed external package).`);
     }
   }
-}
-
-function findPrevNonSpaceChar(text, idx) {
-  let k = idx - 1;
-  while (k >= 0 && /\s/.test(text[k])) {
-    k -= 1;
-  }
-  return k >= 0 ? text[k] : "";
 }
 
 function checkCodeTokens(relPath, content) {

@@ -72,7 +72,9 @@ try {
         /\bstructuredClone\b/,
       ]) {
         if (pattern.test(text)) {
-          console.error(`check-publish: forbidden ${pattern} leaked into ${path.relative(rootDir, dts)}`);
+          console.error(
+            `check-publish: forbidden ${pattern} leaked into ${path.relative(rootDir, dts)}`,
+          );
           process.exit(1);
         }
       }
@@ -292,7 +294,11 @@ export function ConsumerSmoke() {
 `,
   );
 
-  run(path.join(rootDir, "node_modules", ".bin", "tsc"), ["-p", path.join(consumerDir, "tsconfig.json")], consumerDir);
+  run(
+    path.join(rootDir, "node_modules", ".bin", "tsc"),
+    ["-p", path.join(consumerDir, "tsconfig.json")],
+    consumerDir,
+  );
   console.log("consumer TS 7 + React 19 <View ref={ref} /> smoke check: OK");
 } finally {
   rmSync(packDir, { recursive: true, force: true });
