@@ -173,7 +173,9 @@
     "check:publish": "node scripts/check-publish.mjs",
     "check": "pnpm run build && pnpm run typecheck && pnpm run check:bootstrap && pnpm run check:source && pnpm run check:package && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:spec",
     "clean": "rm -rf dist coverage",
-    "prepack": "pnpm run check:bootstrap && pnpm run build"
+    "prepack": "pnpm run check:bootstrap && pnpm run build",
+    "npm:publish:check": "node --strip-types scripts/npm-publish.ts check",
+    "npm:publish": "node --strip-types scripts/npm-publish.ts publish"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
