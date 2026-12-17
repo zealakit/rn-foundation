@@ -1,0 +1,196 @@
+{
+  "name": "@zealakit/rn-foundation",
+  "version": "1.0.0-beta.1",
+  "description": "Zero-UI TypeScript runtime primitives and utilities for React Native.",
+  "keywords": [
+    "react-native",
+    "typescript",
+    "primitives",
+    "utilities",
+    "webview",
+    "keyboard",
+    "overlay",
+    "zealakit"
+  ],
+  "author": "nqhed - Huy Ed. Nguyen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zealakit/rn-foundation.git"
+  },
+  "homepage": "https://github.com/zealakit/rn-foundation#readme",
+  "bugs": {
+    "url": "https://github.com/zealakit/rn-foundation/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./webview": {
+      "import": {
+        "types": "./dist/esm/webview/index.d.ts",
+        "default": "./dist/esm/webview/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/webview/index.d.ts",
+        "default": "./dist/cjs/webview/index.js"
+      }
+    },
+    "./webview-bootstrap": {
+      "import": {
+        "types": "./dist/esm/webview-bootstrap/index.d.ts",
+        "default": "./dist/esm/webview-bootstrap/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/webview-bootstrap/index.d.ts",
+        "default": "./dist/cjs/webview-bootstrap/index.js"
+      }
+    },
+    "./webview-client": {
+      "import": {
+        "types": "./dist/esm/webview-client/index.d.ts",
+        "default": "./dist/esm/webview-client/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/webview-client/index.d.ts",
+        "default": "./dist/cjs/webview-client/index.js"
+      }
+    },
+    "./overlay": {
+      "import": {
+        "types": "./dist/esm/overlay/index.d.ts",
+        "default": "./dist/esm/overlay/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/overlay/index.d.ts",
+        "default": "./dist/cjs/overlay/index.js"
+      }
+    },
+    "./keyboard": {
+      "import": {
+        "types": "./dist/esm/keyboard/index.d.ts",
+        "default": "./dist/esm/keyboard/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/keyboard/index.d.ts",
+        "default": "./dist/cjs/keyboard/index.js"
+      }
+    },
+    "./measure": {
+      "import": {
+        "types": "./dist/esm/measure/index.d.ts",
+        "default": "./dist/esm/measure/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/measure/index.d.ts",
+        "default": "./dist/cjs/measure/index.js"
+      }
+    },
+    "./viewport": {
+      "import": {
+        "types": "./dist/esm/viewport/index.d.ts",
+        "default": "./dist/esm/viewport/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/viewport/index.d.ts",
+        "default": "./dist/cjs/viewport/index.js"
+      }
+    },
+    "./announcer": {
+      "import": {
+        "types": "./dist/esm/announcer/index.d.ts",
+        "default": "./dist/esm/announcer/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/announcer/index.d.ts",
+        "default": "./dist/cjs/announcer/index.js"
+      }
+    },
+    "./app-state": {
+      "import": {
+        "types": "./dist/esm/app-state/index.d.ts",
+        "default": "./dist/esm/app-state/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/app-state/index.d.ts",
+        "default": "./dist/cjs/app-state/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-native": ">=0.79.0",
+    "react-native-webview": ">=13.12.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-webview": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:bootstrap": "node scripts/build-webview-bootstrap.mjs",
+    "check:bootstrap": "node scripts/build-webview-bootstrap.mjs --check",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:core": "node --test --import tsx --import ./tests/rn-loader.mjs \"tests/core/*.test.ts\"",
+    "test:hooks": "node --test --import tsx --import ./tests/rn-loader.mjs \"tests/hooks/*.test.ts\"",
+    "test": "pnpm run test:core && pnpm run test:hooks",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check:source": "node scripts/check-source.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "check:spec": "node scripts/check-spec-coverage.mjs",
+    "check:publish": "node scripts/check-publish.mjs",
+    "check": "pnpm run build && pnpm run typecheck && pnpm run check:bootstrap && pnpm run check:source && pnpm run check:package && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:spec",
+    "clean": "rm -rf dist coverage",
+    "prepack": "pnpm run check:bootstrap && pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.4",
+    "esbuild": "0.28.2",
+    "happy-dom": "^21.0.4",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "publint": "0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
