@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **開発環境で `http://` オリジンが拒否される:** `trust` に `allowHttpInDev: true` を設定してください（`__DEV__ === false` または `NODE_ENV === "production"` の本番ビルドでは引き続き `false` にフェイルクローズされます）。
 - **Android の `<Modal>` で戻るボタンが `./overlay` をバイパスする:** React Native の `<Modal>` は独自の Android ネイティブダイアログウィンドウを所有します。LIFO スタックによる統制を行うには、`<OverlayProvider>` 内に JS で描画するオーバーレイコンテナを使用してください。
 - **Android で `measureInWindow` が `null` を返す:** 計測対象の `<View>` に `collapsable={false}` が指定されており、計測完了時点でもマウントされたままであることを確認してください。
+
+## 5. 構成境界：WebView とネイティブコンポーネント
+
+`@zealakit/rn-foundation` はベンダー中立を維持しており、サードパーティ製の UI、エディター、またはカレンダーライブラリを指定したり同梱したりしません。画面のランタイム要件に応じて統合境界を選択してください。
+
+- **`./webview`（`+ ./webview-bootstrap` / `./webview-client`）を組み合わせる場合：** 正確な Web CSS の互換性、高機能な Web エディタープラグイン、または分離された HTML/JS 埋め込みが必要な場合は、スコープを限定した WebView キャンバスを使用します。
+- **ネイティブのエディター、入力、またはカレンダーコンポーネントを組み合わせる場合：** WebView のコールドスタートなしでの起動、ネイティブのテキスト選択、またはネイティブのリスト仮想化が重要な場合はネイティブ UI コンポーネントを使用し、`@zealakit/rn-foundation` のプリミティブと組み合わせて構成します。
+  - `./viewport`（`useViewportClass()`）: iPad Split View / Slide Over のマスター・ディテールレイアウト向け。
+  - `./overlay`（`useOverlayLayer`）: Android の LIFO バックスタック上で **JS レンダリング**されるシート、ドロワー、ポップオーバー向け。
+  - `./keyboard`（`useKeyboard({ enabled })`）: ソフトウェアキーボードに合わせたツールバーの適応向け。
+  - `./measure`（`collapsable={false}` を指定した `useMeasure<View>()`）: 静的またはスクロールしないトリガー上での単発ポップオーバーアンカリング向け。
+  - `./announcer`（`useAnnouncer()`）: `delayMs` で集約されたスクリーンリーダー更新向け、および `./app-state`（`useAppStateTransition({ onForeground })`）: フォアグラウンド復帰時の状態リフレッシュ向け。

@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **`http://`-Origin wird in der Entwicklung abgelehnt:** Setzen Sie `allowHttpInDev: true` in `trust` (in Produktions-Builds mit `__DEV__ === false` oder `NODE_ENV === "production"` greift weiterhin Fail-Closed mit `false`).
 - **Die Android-Zurück-Taste in `<Modal>` umgeht `./overlay`:** React Native `<Modal>` besitzt ein eigenes natives Android-Dialogfenster. Verwenden Sie JS-gerenderte Overlay-Container innerhalb von `<OverlayProvider>` für die LIFO-Koordination.
 - **Android `measureInWindow` gibt `null` zurück:** Stellen Sie sicher, dass die gemessene `<View>` `collapsable={false}` hat und beim Abschluss der Messung noch gemountet ist.
+
+## 5. Kompositionsgrenzen: WebView vs. native Komponenten
+
+`@zealakit/rn-foundation` bleibt anbieterneutral und schreibt keine UI-, Editor- oder Kalenderbibliotheken von Drittanbietern vor und bündelt diese auch nicht. Wählen Sie die Integrationsgrenze anhand der Laufzeitanforderungen des jeweiligen Screens:
+
+- **Wann `./webview` (`+ ./webview-bootstrap` / `./webview-client`) kombinieren:** Nutzen Sie einen abgegrenzten WebView-Canvas, wenn exakte Web-CSS-Parität, umfangreiche Web-Editor-Plugins oder isolierte HTML/JS-Einbettungen erforderlich sind.
+- **Wann native Editor-, Eingabe- oder Kalenderkomponenten kombinieren:** Nutzen Sie native UI-Komponenten, wenn ein Start ohne WebView-Kaltstart, native Textauswahl oder native Listenvirtualisierung wichtig ist, und kombinieren Sie sie mit den Primitiven von `@zealakit/rn-foundation`:
+  - `./viewport` (`useViewportClass()`) für iPad-Split-View-/Slide-Over-Master-Detail-Layouts.
+  - `./overlay` (`useOverlayLayer`) für **JS-gerenderte** Sheets, Drawer und Popover auf dem LIFO-Android-Back-Stack.
+  - `./keyboard` (`useKeyboard({ enabled })`) zur Anpassung von Werkzeugleisten an die Software-Tastatur.
+  - `./measure` (`useMeasure<View>()` mit `collapsable={false}`) für einmaliges Popover-Anchoring an statischen oder nicht scrollenden Triggern.
+  - `./announcer` (`useAnnouncer()`) für über `delayMs` gebündelte Screenreader-Aktualisierungen sowie `./app-state` (`useAppStateTransition({ onForeground })`) für Statusaktualisierungen bei Rückkehr in den Vordergrund.

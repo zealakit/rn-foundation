@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **Origin `http://` bị từ chối trong môi trường phát triển:** Đặt `allowHttpInDev: true` trong `trust` (thiết lập này vẫn tự động đóng an toàn về `false` trong các bản build production khi `__DEV__ === false` hoặc `NODE_ENV === "production"`).
 - **Nút Back trên Android của `<Modal>` bỏ qua `./overlay`:** `<Modal>` của React Native sở hữu một cửa sổ dialog native riêng biệt trên Android. Hãy sử dụng các container overlay render bằng JS bên trong `<OverlayProvider>` để điều phối theo thứ tự LIFO.
 - **`measureInWindow` trên Android trả về `null`:** Đảm bảo `<View>` được đo có `collapsable={false}` và vẫn còn đang mount khi phép đo hoàn tất.
+
+## 5. Ranh giới kết hợp: WebView vs. Thành phần Native
+
+`@zealakit/rn-foundation` giữ lập trường trung lập với nhà cung cấp, không áp đặt hay đóng gói kèm các thư viện UI, trình soạn thảo hoặc lịch của bên thứ ba. Hãy chọn ranh giới tích hợp dựa trên nhu cầu runtime của màn hình:
+
+- **Khi nào kết hợp `./webview` (`+ ./webview-bootstrap` / `./webview-client`):** Sử dụng canvas WebView có phạm vi giới hạn khi cần độ tương đồng CSS web chính xác, các plugin trình soạn thảo web phong phú hoặc nội dung nhúng HTML/JS cô lập.
+- **Khi nào kết hợp các thành phần trình soạn thảo, nhập liệu hoặc lịch native:** Sử dụng thành phần UI native khi cần khởi động nguội không qua WebView, chọn văn bản native hoặc ảo hóa danh sách native, đồng thời kết hợp chúng với các primitive của `@zealakit/rn-foundation`:
+  - `./viewport` (`useViewportClass()`) cho bố cục master-detail iPad Split View / Slide Over.
+  - `./overlay` (`useOverlayLayer`) cho các sheet, drawer và popover **render bằng JS** trên ngăn xếp nút Back LIFO của Android.
+  - `./keyboard` (`useKeyboard({ enabled })`) để thích ứng thanh công cụ với bàn phím ảo.
+  - `./measure` (`useMeasure<View>()` với `collapsable={false}`) để neo popover một lần trên các trigger tĩnh hoặc không cuộn.
+  - `./announcer` (`useAnnouncer()`) cho các cập nhật trình đọc màn hình gộp theo `delayMs`, và `./app-state` (`useAppStateTransition({ onForeground })`) để làm mới trạng thái khi ứng dụng trở lại foreground.

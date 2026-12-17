@@ -168,3 +168,9 @@ export function AnchorButton({ onAnchor }: { onAnchor: (rect: { x: number; y: nu
 - **Never pass cleartext `http://` in `allowedOrigins`** unless `allowHttpInDev: true` is explicitly set (and `isDev()` fails closed to `false` in production).
 - **Never assume `useKeyboard()` provides 60fps Android frame-by-frame animation** or iPadOS floating/split keyboard occlusion math; use native libraries (e.g. `react-native-keyboard-controller`) when frame-synced animation is required.
 - **Always use `isRnFoundationError(err)`** (or `err instanceof RnFoundationError`) to inspect error codes across ESM/CJS boundaries.
+
+## Composition Boundaries: WebView vs. Native Components
+
+- **Use `./webview` (+ `./webview-bootstrap` / `./webview-client`)** when a screen needs full web CSS layout parity, custom web editor plugins, or isolated HTML/JS embeds.
+- **Use native input, editor, or calendar components** when instant keyboard responsiveness, native text selection, or native list virtualization matters; compose them with `./viewport` (iPad master-detail layouts), `./overlay` (JS-rendered sheets/popovers on the LIFO Android back-stack), `./keyboard` (toolbar positioning), `./measure` (on-demand popover anchoring on static/non-scrolling triggers), `./announcer` (`delayMs` coalescing), and `./app-state` (`onForeground` refresh).
+

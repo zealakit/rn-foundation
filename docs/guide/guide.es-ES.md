@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **Origen `http://` rechazado en desarrollo:** Establece `allowHttpInDev: true` en `trust` (sigue fallando de forma segura a `false` en compilaciones de producción donde `__DEV__ === false` o `NODE_ENV === "production"`).
 - **El botón atrás de `<Modal>` en Android omite `./overlay`:** El componente `<Modal>` de React Native administra su propia ventana de diálogo nativa de Android. Usa contenedores de overlay renderizados en JS dentro de `<OverlayProvider>` para la coordinación LIFO.
 - **`measureInWindow` en Android devuelve `null`:** Asegúrate de que el `<View>` medido tenga `collapsable={false}` y siga montado cuando finalice la medición.
+
+## 5. Límites de composición: WebView frente a componentes nativos
+
+`@zealakit/rn-foundation` se mantiene neutral respecto a proveedores y no prescribe ni incluye bibliotecas de UI, editores o calendarios de terceros. Elige el límite de integración según las necesidades de ejecución de la pantalla:
+
+- **Cuándo combinar con `./webview` (`+ ./webview-bootstrap` / `./webview-client`):** usa un lienzo WebView acotado cuando se requiera paridad exacta de CSS web, plugins avanzados de editor web o incrustaciones HTML/JS aisladas.
+- **Cuándo combinar con componentes nativos de editor, entrada o calendario:** usa componentes de UI nativos cuando importen un arranque sin latencia inicial de WebView, la selección de texto nativa o la virtualización nativa de listas, y compónlos con las primitivas de `@zealakit/rn-foundation`:
+  - `./viewport` (`useViewportClass()`) para diseños maestro-detalle en iPad Split View / Slide Over.
+  - `./overlay` (`useOverlayLayer`) para hojas, cajones y popovers **renderizados en JS** sobre la pila LIFO de retroceso en Android.
+  - `./keyboard` (`useKeyboard({ enabled })`) para adaptar barras de herramientas al teclado en pantalla.
+  - `./measure` (`useMeasure<View>()` con `collapsable={false}`) para anclaje puntual de popovers en disparadores estáticos o sin desplazamiento.
+  - `./announcer` (`useAnnouncer()`) para actualizaciones del lector de pantalla agrupadas mediante `delayMs`, y `./app-state` (`useAppStateTransition({ onForeground })`) para refrescos de estado al volver a primer plano.

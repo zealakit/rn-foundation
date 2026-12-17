@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **`http://` origin ຖືກປະຕິເສດໃນ development:** ຕັ້ງຄ່າ `allowHttpInDev: true` ໃນ `trust` (ມັນຍັງຄົງ fail closed ເປັນ `false` ໃນ production builds ທີ່ `__DEV__ === false` ຫຼື `NODE_ENV === "production"`).
 - **ປຸ່ມ back ຂອງ Android `<Modal>` ຂ້າມຜ່ານ `./overlay`:** React Native `<Modal>` ມີ native Android dialog window ແຍກຕ່າງຫາກ. ໃຫ້ໃຊ້ overlay containers ທີ່ render ດ້ວຍ JS ພາຍໃນ `<OverlayProvider>` ສຳລັບການປະສານງານແບບ LIFO.
 - **`measureInWindow` ໃນ Android ຄືນຄ່າ `null`:** ກວດສອບວ່າ `<View>` ທີ່ວັດແທກມີ `collapsable={false}` ແລະ ຍັງຄົງ mount ຢູ່ເມື່ອການວັດແທກສຳເລັດ.
+
+## 5. ຂອບເຂດການປະກອບສ້າງ: WebView ທຽບກັບອົງປະກອບ Native
+
+`@zealakit/rn-foundation` ຮັກສາຄວາມເປັນກາງຕໍ່ຜູ້ໃຫ້ບໍລິການ ແລະ ບໍ່ໄດ້ກຳນົດ ຫຼື ລວມເອົາໄລບຣາຣີ UI, ຕົວແກ້ໄຂຂໍ້ຄວາມ ຫຼື ປະຕິທິນຂອງພາກສ່ວນທີສາມມານຳ. ເລືອກຂອບເຂດການເຊື່ອມຕໍ່ໂດຍອີງໃສ່ຄວາມຕ້ອງການ runtime ຂອງໜ້າຈໍ:
+
+- **ເວລາໃດຄວນຈັບຄູ່ `./webview` (`+ ./webview-bootstrap` / `./webview-client`):** ໃຊ້ຜ້າໃບ WebView ທີ່ຈຳກັດຂອບເຂດ ເມື່ອຕ້ອງການຄວາມເທົ່າທຽມຂອງ CSS ເວັບແບບແນ່ນອນ, plugin ຕົວແກ້ໄຂເວັບທີ່ຫຼາກຫຼາຍ ຫຼື ການຝັງ HTML/JS ທີ່ແຍກສ່ວນ.
+- **ເວລາໃດຄວນຈັບຄູ່ອົງປະກອບຕົວແກ້ໄຂ, ການປ້ອນຂໍ້ມູນ ຫຼື ປະຕິທິນແບບ native:** ໃຊ້ອົງປະກອບ UI ແບບ native ເມື່ອຕ້ອງການການເລີ່ມຕົ້ນໂດຍບໍ່ມີ WebView cold-start, ການເລືອກຂໍ້ຄວາມແບບ native ຫຼື ການຈຳລອງລາຍການແບບ native, ແລະ ປະກອບພວກມັນເຂົ້າກັບ primitive ຂອງ `@zealakit/rn-foundation`:
+  - `./viewport` (`useViewportClass()`) ສຳລັບໂຄງຮ່າງ master-detail ແບບ iPad Split View / Slide Over.
+  - `./overlay` (`useOverlayLayer`) ສຳລັບ sheet, drawer ແລະ popover ທີ່ **render ດ້ວຍ JS** ເທິງ LIFO back-stack ຂອງ Android.
+  - `./keyboard` (`useKeyboard({ enabled })`) ສຳລັບການປັບແຖບເຄື່ອງມືຕາມແປ້ນພິມຊອບແວ.
+  - `./measure` (`useMeasure<View>()` ພ້ອມ `collapsable={false}`) ສຳລັບການຍຶດຕຳແໜ່ງ popover ຄັ້ງດຽວເທິງ trigger ທີ່ຄົງທີ່ ຫຼື ບໍ່ເລື່ອນ.
+  - `./announcer` (`useAnnouncer()`) ສຳລັບການອັບເດດຕົວອ່ານໜ້າຈໍທີ່ຮວມກັນດ້ວຍ `delayMs`, ແລະ `./app-state` (`useAppStateTransition({ onForeground })`) ສຳລັບການໂຫຼດສະຖານະຄືນໃໝ່ເມື່ອກັບສູ່ foreground.

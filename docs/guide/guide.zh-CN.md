@@ -188,3 +188,15 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **开发环境下 `http://` 源被拒绝：** 在 `trust` 中设置 `allowHttpInDev: true`（在 `__DEV__ === false` 或 `NODE_ENV === "production"` 的生产构建中，该项仍会默认失效关闭为 `false`）。
 - **Android `<Modal>` 返回键绕过 `./overlay`：** React Native `<Modal>` 拥有独立的 Android 原生对话框窗口。如需 LIFO 统一协调，请在 `<OverlayProvider>` 内使用 JS 渲染的浮层容器。
 - **Android 上 `measureInWindow` 返回 `null`：** 请确认被测量的 `<View>` 已设置 `collapsable={false}`，且在测量完成时仍处于挂载状态。
+
+## 5. 组合边界：WebView 与原生组件
+
+`@zealakit/rn-foundation` 保持供应商中立，不指定也不内置打包第三方 UI、编辑器或日历库。请根据页面的运行时需求选择集成边界：
+
+- **何时搭配 `./webview`（`+ ./webview-bootstrap` / `./webview-client`）：** 当需要精确的 Web CSS 一致性、丰富的 Web 编辑器插件或隔离的 HTML/JS 嵌入内容时，使用作用域受控的 WebView 画布。
+- **何时搭配原生编辑器、输入或日历组件：** 当关注零 WebView 冷启动、原生文本选择或原生列表虚拟化时，使用原生 UI 组件，并与 `@zealakit/rn-foundation` 原语组合使用：
+  - `./viewport`（`useViewportClass()`）用于 iPad Split View / Slide Over 主从布局。
+  - `./overlay`（`useOverlayLayer`）用于 Android 后进先出（LIFO）返回栈上由 **JS 渲染**的面板、抽屉和气泡浮层。
+  - `./keyboard`（`useKeyboard({ enabled })`）用于软键盘工具栏适配。
+  - `./measure`（`useMeasure<View>()` 配合 `collapsable={false}`）用于在静态或非滚动触发器上进行一次性气泡浮层锚定。
+  - `./announcer`（`useAnnouncer()`）用于按 `delayMs` 合并的屏幕阅读器播报更新，以及 `./app-state`（`useAppStateTransition({ onForeground })`）用于前台恢复时的状态刷新。

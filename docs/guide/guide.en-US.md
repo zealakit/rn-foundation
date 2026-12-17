@@ -188,3 +188,16 @@ export function FormScreen({ isFocused }: { isFocused: boolean }) {
 - **`http://` origin rejected in development:** Set `allowHttpInDev: true` in `trust` (it still fails closed to `false` in production builds where `__DEV__ === false` or `NODE_ENV === "production"`).
 - **Android `<Modal>` back button bypasses `./overlay`:** React Native `<Modal>` owns a separate native Android dialog window. Use JS-rendered overlay containers inside `<OverlayProvider>` for LIFO coordination.
 - **Android `measureInWindow` returns `null`:** Ensure the measured `<View>` has `collapsable={false}` and is still mounted when measurement completes.
+
+## 5. Composition Boundaries: WebView vs. Native Components
+
+`@zealakit/rn-foundation` stays vendor-neutral and does not prescribe or bundle third-party UI, editor, or calendar libraries. Choose the integration boundary based on the screen's runtime needs:
+
+- **When to pair `./webview` (`+ ./webview-bootstrap` / `./webview-client`):** Use a scoped WebView canvas when exact web CSS parity, rich web editor plugins, or isolated HTML/JS embeds are required.
+- **When to pair native editor, input, or calendar components:** Use native UI components when zero WebView cold-start, native text selection, or native list virtualization matters, and compose them with `@zealakit/rn-foundation` primitives:
+  - `./viewport` (`useViewportClass()`) for iPad Split View / Slide Over master-detail layouts.
+  - `./overlay` (`useOverlayLayer`) for **JS-rendered** sheets, drawers, and popovers on the LIFO Android back-stack.
+  - `./keyboard` (`useKeyboard({ enabled })`) for software-keyboard toolbar adaptation.
+  - `./measure` (`useMeasure<View>()` with `collapsable={false}`) for one-shot popover anchoring on static or non-scrolling triggers.
+  - `./announcer` (`useAnnouncer()`) for `delayMs`-coalesced screen-reader updates, and `./app-state` (`useAppStateTransition({ onForeground })`) for foreground state refreshes.
+
